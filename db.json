@@ -1,0 +1,152 @@
+{
+  "123": [],
+  "456": [],
+  "1142714091": [
+    {
+      "original": "23232.pdf",
+      "ots": "23232.pdf.ots",
+      "createdAt": "2025-07-25T13:44:09.183Z",
+      "sha256": "6ec64be904dcf13039911e3ec791f2a7ae933d458b5c3b31825bf2e1be75979c",
+      "fechaRegistro": "25/7/2025, 8:44:07 a. m.",
+      "author_name": "23323",
+      "author_role": "Arreglista",
+      "author_percentage": "23",
+      "genre": "Pop",
+      "version": "32323",
+      "duration": "23232",
+      "composition_date": "2323-03-31"
+    }
+  ],
+  "users": [
+    {
+      "cc": "456",
+      "password": "otra",
+      "username": "456"
+    },
+    {
+      "cc": "admin",
+      "password": "$2b$10$CcaXRSiMWA56MMIj7Iz5Q.MTO2nFyN7lFTyGjQe52dU4pUT4APOCi",
+      "username": "admin"
+    },
+    {
+      "cc": "1142714091",
+      "password": "$2b$10$fMRyBSUY4JA4yslhiQzQQuAzs1TdGQ8VlUPDgmKUZzJQ4Zi5kbXlm",
+      "username": "1142714091"
+    },
+    {
+      "cc": "213",
+      "password": "1234",
+      "username": "213"
+    },
+    {
+      "username": "eduardo@gmail.com",
+      "fullName": "eduardo esocbar",
+      "dni": "1142714091",
+      "email": "eduardoadrianescobar12@gmail.com",
+      "password": "$2b$10$Eew9uxh5vmVg2TjXepwxgO06um4U1E9A8t0HwUDDn.cG6nsKw5La2",
+      "planExpires": "2025-10-02",
+      "membershipUntil": "2025-10-02"
+    },
+    {
+      "username": "usuario_demo",
+      "fullName": "Usuario Demo",
+      "dni": "900123456",
+      "email": "demo@example.com",
+      "password": "$2b$10$5tn758jSxkaKNBn8XsyK9.xmgta6YEiu4vg9cvKjFtbi3hdaKyer.",
+      "planExpires": "2023-06-30",
+      "membershipUntil": "2023-06-30"
+    },
+    {
+      "username": "usuario_demos",
+      "fullName": "Usuario Demo",
+      "dni": "9001234561",
+      "email": "demo@example.cosm",
+      "password": "$2b$10$RyCRcIY6TyYE9WCNzgaY/.MSE5iQQC1jyqjoMPvzJ1xz7TD26Ktdq",
+      "planExpires": "2027-01-31",
+      "membershipUntil": "2027-01-31"
+    },
+    {
+      "username": "david@gmail.com",
+      "fullName": "david ortiz",
+      "dni": "10968574363",
+      "email": "david@gmail.com",
+      "password": "$2b$12$3hi/vvA1kdv0TU5nbcRgLurpdPl/X.RnUQqC2QCfU90F/0xk4El/C",
+      "planExpires": "2025-10-22",
+      "membershipUntil": "2025-10-22"
+    },
+    {
+      "username": "alldaexsolutions@gmail.com",
+      "fullName": "usuario prueba",
+      "dni": "1096758941",
+      "email": "alldaexsolutions@gmail.com",
+      "password": "$2b$12$3QNg3O6hCCA7KkP.twtC6OSmU34qfnlyI83mrJOCW/59GEAOWqBOe",
+      "planExpires": "2026-09-23",
+      "membershipUntil": "2026-09-23"
+    },
+    {
+      "username": "villagran@gmail.com",
+      "fullName": "Carlos villagran",
+      "dni": "1112333",
+      "email": "villagran@gmail.com",
+      "password": "$2b$12$gui6BAm3UMJqwjRe8wtRjuKl3AF9zQvkBfR.PlSL59uVrflZHwPbC",
+      "planExpires": "2026-04-03",
+      "membershipUntil": "2026-04-03"
+    }
+  ],
+  "admin": [
+    {
+      "original": "el_principito.pdf",
+      "ots": "el_principito.pdf.ots",
+      "createdAt": "2025-07-23T21:15:11.662Z",
+      "sha256": "64e1b31e3fca3ed332ed27f1f2f2e38322ac95890045ace875a4226306995ace",
+      "fechaRegistro": "23/7/2025, 4:15:09 p. m."
+    },
+    {
+      "original": "deed.pdf",
+      "ots": "deed.pdf.ots",
+      "createdAt": "2025-09-18T14:44:35.730Z",
+      "sha256": "9267d7e7dc01511a661e851ffe2f8dc20447663dc44af37e1321bc11d803d45a",
+      "fechaRegistro": "18/9/2025, 9:44:33 a. m.",
+      "author_name": "eded",
+      "author_role": "Compositor",
+      "author_percentage": "12",
+      "genre": "Pop",
+      "version": "edede",
+      "duration": "2:30",
+      "composition_date": "2025-09-18"
+    },
+    {
+      "original": "el_cantante_cantador.pdf",
+      "ots": "el_cantante_cantador.pdf.ots",
+      "createdAt": "2025-09-19T06:56:23.878Z",
+      "sha256": "0310c4a44409d181bde004f9e378d80ee194eb655069edea0f417b3912c4695c",
+      "fechaRegistro": "19/9/2025, 1:56:19 a. m.",
+      "author_name": "eduardo",
+      "author_role": "Letrista",
+      "author_percentage": "12",
+      "genre": "Pop Latino",
+      "version": "12",
+      "duration": "12",
+      "composition_date": "11212-12-12"
+    }
+  ],
+  "usuario_demos": [
+    {
+      "original": "2323.pdf",
+      "ots": "2323.pdf.ots",
+      "createdAt": "2025-09-19T07:17:16.751Z",
+      "sha256": "b6149f541ac101b30aea892896599225657c2a9fbe7a92ac88ff19cad060a3a6",
+      "fechaRegistro": "19/9/2025, 2:17:14 a. m.",
+      "author_name": "323232",
+      "author_role": "Letrista",
+      "author_percentage": "32",
+      "genre": "Rock",
+      "version": "33232",
+      "duration": "323",
+      "composition_date": "0023-03-31"
+    }
+  ],
+  "eduardo@gmail.com": [],
+  "david@gmail.com": [],
+  "alldaexsolutions@gmail.com": []
+}

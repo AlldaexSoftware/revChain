@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RevChain - Iniciar sesión</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+            }
+          },
+          boxShadow: {
+            glow: '0 0 15px rgba(239,68,68,0.6)',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-950 min-h-screen flex items-center justify-center relative overflow-hidden">
+
+  <!-- Fondo animado -->
+  <div class="absolute inset-0">
+    <div class="absolute top-1/4 left-1/3 w-72 h-72 bg-primary-600/30 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-1/3 w-72 h-72 bg-red-800/20 rounded-full blur-3xl animate-pulse delay-700"></div>
+  </div>
+
+  <!-- Card -->
+  <div class="relative w-full max-w-md bg-gray-900/70 backdrop-blur-xl border border-gray-800 shadow-2xl rounded-2xl p-8 z-10">
+    
+    <!-- Logo -->
+    <div class="flex flex-col items-center mb-8">
+      <div class="flex items-center gap-2 text-3xl font-extrabold text-white">
+        <i class="fas fa-music text-primary-500"></i>
+        <span>RevChain</span>
+      </div>
+      <p class="text-gray-400 text-sm mt-2">Encripta y verifica tus partituras musicales</p>
+    </div>
+
+    <!-- Error -->
+    <% if (error) { %>
+      <div class="bg-red-600/90 text-white px-4 py-2 rounded-lg text-sm mb-4 flex items-center gap-2">
+        <i class="fas fa-circle-exclamation"></i>
+        <%= error %>
+      </div>
+    <% } %>
+
+    <!-- Form -->
+    <form method="post" action="/login" class="space-y-5">
+      <div class="relative">
+        <i class="fas fa-user absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input type="text" name="username" placeholder="Usuario" 
+          class="w-full pl-10 pr-3 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition" 
+          required>
+      </div>
+      <div class="relative">
+        <i class="fas fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input type="password" name="password" placeholder="Contraseña" 
+          class="w-full pl-10 pr-3 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition" 
+          required>
+      </div>
+      <button type="submit" 
+        class="w-full py-3 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-semibold rounded-lg shadow-glow transition transform hover:scale-[1.02] flex items-center justify-center gap-2">
+        <i class="fas fa-right-to-bracket"></i> <span>Entrar</span>
+      </button>
+    </form>
+
+    <!-- Footer -->
+    <p class="mt-6 text-center text-xs text-gray-500">
+      © <%= new Date().getFullYear() %> RevChain. Todos los derechos reservados.
+    </p>
+  </div>
+
+</body>
+</html>

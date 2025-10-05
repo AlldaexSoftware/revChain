@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificar Timestamp - SecureFiles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+            }
+          },
+          boxShadow: {
+            glow: '0 0 15px rgba(239,68,68,0.5)',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+  <!-- NAV -->
+  <nav class="flex justify-between items-center px-6 py-4 bg-gray-900/70 border-b border-gray-800 backdrop-blur rounded-b-xl shadow-xl">
+    <div class="flex items-center gap-3">
+      <div class="bg-primary-600 p-2.5 rounded-lg shadow-glow">
+        <i class="fas fa-shield-alt text-white text-lg"></i>
+      </div>
+      <div>
+        <div class="text-xs text-gray-400">Usuario:</div>
+        <div class="font-bold text-lg"><%= cc %></div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <a href="/dashboard" class="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg flex items-center gap-2 text-sm transition-all">
+        <i class="fas fa-arrow-left"></i><span>Volver</span>
+      </a>
+      <a href="/logout" class="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 rounded-lg flex items-center gap-2 text-sm text-white shadow-glow transition-all">
+        <i class="fas fa-sign-out-alt"></i><span>Salir</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-6 space-y-8">
+    <!-- HEADER -->
+    <header class="space-y-2">
+      <div class="flex items-center gap-3">
+        <i class="fas fa-clock text-primary-500 text-3xl"></i>
+        <h1 class="text-3xl md:text-4xl font-extrabold">Verificar Timestamp</h1>
+      </div>
+      <p class="text-gray-400 text-lg">Valida la autenticidad y el registro temporal de tus archivos encriptados.</p>
+    </header>
+
+    <!-- FORM -->
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl shadow-xl overflow-hidden">
+      <div class="bg-gradient-to-r from-primary-600 to-primary-700 px-6 py-4">
+        <h2 class="text-xl font-bold flex items-center gap-2"><i class="fas fa-file-check"></i> Formulario de Verificación</h2>
+      </div>
+
+      <form action="/verify" method="post" enctype="multipart/form-data" class="p-6 space-y-8">
+        <!-- SELECT EXISTING -->
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">
+            <i class="fas fa-folder-open text-primary-500 mr-2"></i>Usar archivo existente
+          </label>
+          <div class="relative">
+            <select name="existing" class="w-full px-4 py-3.5 bg-gray-800 border border-gray-700 rounded-lg text-white focus:ring-2 focus:ring-primary-500 appearance-none">
+              <option value="">-- Selecciona uno --</option>
+              <% files.forEach(r => { %>
+                <option value="<%= r.original %>"><%= r.original %></option>
+              <% }) %>
+            </select>
+            <i class="fas fa-chevron-down absolute right-3 top-3 text-gray-400"></i>
+          </div>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="flex items-center">
+          <div class="flex-1 border-t border-gray-700"></div>
+          <span class="px-4 text-sm text-gray-400">O sube nuevos archivos</span>
+          <div class="flex-1 border-t border-gray-700"></div>
+        </div>
+
+        <!-- FILE UPLOADS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- PDF -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2"><i class="fas fa-file-pdf text-primary-500 mr-2"></i>Archivo PDF</label>
+            <label class="flex flex-col items-center justify-center h-40 border-2 border-dashed border-gray-700 rounded-lg cursor-pointer hover:border-primary-500 hover:bg-gray-800 transition-all">
+              <input type="file" name="orig" accept=".pdf" id="orig-file" class="hidden">
+              <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2 group-hover:text-primary-500"></i>
+              <span class="text-gray-400 text-sm">Haz clic o arrastra aquí</span>
+            </label>
+            <div id="orig-filename" class="text-sm mt-2 hidden"></div>
+          </div>
+          <!-- OTS -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2"><i class="fas fa-file-code text-primary-500 mr-2"></i>Archivo .ots</label>
+            <label class="flex flex-col items-center justify-center h-40 border-2 border-dashed border-gray-700 rounded-lg cursor-pointer hover:border-primary-500 hover:bg-gray-800 transition-all">
+              <input type="file" name="ots" accept=".ots" id="ots-file" class="hidden">
+              <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2 group-hover:text-primary-500"></i>
+              <span class="text-gray-400 text-sm">Haz clic o arrastra aquí</span>
+            </label>
+            <div id="ots-filename" class="text-sm mt-2 hidden"></div>
+          </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="flex justify-center">
+          <button type="submit" class="px-8 py-3.5 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-xl font-semibold shadow-glow flex items-center gap-2 hover:scale-105 transition">
+            <i class="fas fa-search"></i><span>Verificar</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RESULT -->
+    <% if (info) { 
+      const isOk = info.includes('sha256 hash') && info.includes('Timestamp');
+    %>
+    <section class="bg-gray-900/60 border border-gray-800 rounded-2xl shadow-xl">
+      <div class="px-6 py-4 border-b border-gray-800">
+        <h3 class="text-xl font-bold flex items-center gap-2">
+          <i class="fas <%= isOk ? 'fa-circle-check text-green-500' : 'fa-circle-xmark text-red-500' %>"></i>
+          Resultados de Verificación
+        </h3>
+      </div>
+      <div class="p-6 space-y-4">
+        <% if (isOk) { %>
+          <div class="text-green-400 font-semibold text-lg flex items-center gap-2">
+            <i class="fas fa-check-circle"></i> ¡Archivo verificado correctamente!
+          </div>
+          <p class="text-gray-300"><strong>Hash SHA256:</strong> <%= info.match(/File sha256 hash: ([a-f0-9]{64})/)?.[1] || 'No disponible' %></p>
+          <p class="text-gray-400 text-sm">Verificación disponible en <a href="https://opentimestamps.org/" target="_blank" class="text-blue-400 hover:underline">opentimestamps.org</a></p>
+        <% } else { %>
+          <div class="text-red-400 font-semibold text-lg flex items-center gap-2">
+            <i class="fas fa-times-circle"></i> No se pudo verificar el archivo.
+          </div>
+          <pre class="bg-gray-800 p-4 rounded-lg text-sm text-gray-300 whitespace-pre-wrap"><%- info %></pre>
+        <% } %>
+      </div>
+    </section>
+    <% } %>
+  </main>
+
+  <script>
+    // Mostrar nombre de archivo
+    function handleFileInput(id, labelId){
+      document.getElementById(id).addEventListener('change', e => {
+        const filename = e.target.files[0]?.name;
+        const out = document.getElementById(labelId);
+        if(filename){
+          out.innerHTML = `<i class="fas fa-check-circle text-green-500 mr-2"></i>${filename}`;
+          out.classList.remove('hidden'); out.classList.add('text-green-400');
+        } else { out.classList.add('hidden'); }
+      });
+    }
+    handleFileInput('orig-file','orig-filename');
+    handleFileInput('ots-file','ots-filename');
+
+    // Loading en submit
+    document.querySelector('form').addEventListener('submit', e=>{
+      const btn = e.target.querySelector('button');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando...';
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>
